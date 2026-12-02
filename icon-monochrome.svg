@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <mask id="dfws-mono-cut-dfwspotify">
+      <rect width="1024" height="1024" fill="black" />
+      <g fill="white">
+        <path fill-rule="evenodd" d="M 462,264 A 206,206 0 1,0 462.1,264 Z M 462,432 A 38,38 0 1,0 462.1,432 Z" />
+      </g>
+      <g fill="black" stroke="black" stroke-width="28" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="444" y="546" width="54" height="170" rx="27" /><rect x="524" y="454" width="54" height="262" rx="27" /><rect x="604" y="502" width="54" height="214" rx="27" /><rect x="684" y="408" width="54" height="308" rx="27" />
+      </g>
+    </mask>
+  </defs>
+  <g fill="#FFFFFF" mask="url(#dfws-mono-cut-dfwspotify)">
+    <rect width="1024" height="1024" />
+  </g>
+  <g fill="#FFFFFF">
+    <rect x="444" y="546" width="54" height="170" rx="27" /><rect x="524" y="454" width="54" height="262" rx="27" /><rect x="604" y="502" width="54" height="214" rx="27" /><rect x="684" y="408" width="54" height="308" rx="27" />
+  </g>
+</svg>

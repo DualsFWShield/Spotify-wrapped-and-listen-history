@@ -34,7 +34,14 @@
   backdrop-filter: var(--dfws-lg-backdrop-filter, var(--dfws-lg-blur, blur(22px) saturate(185%)));
   -webkit-backdrop-filter: var(--dfws-lg-backdrop-filter, var(--dfws-lg-blur, blur(22px) saturate(185%)));
   box-shadow: var(--dfws-lg-specular), var(--dfws-lg-shadow);
+}
+
+:root[data-dfws-app="dfwspotify"][data-dfws-style="liquid-glass"] .main-header {
   border-radius: 999px;
+}
+
+:root[data-dfws-app="dfwspotify"][data-dfws-style="liquid-glass"] .filter-bar.glass-panel {
+  border-radius: var(--dfws-radius-lg);
 }
 
 :root[data-dfws-app="dfwspotify"][data-dfws-style="liquid-glass"] .chart-card,
@@ -49,18 +56,10 @@
 :root[data-dfws-app="dfwspotify"][data-dfws-style="nothing"] .filter-bar,
 :root[data-dfws-app="dfwspotify"][data-dfws-style="nothing"] .chart-card,
 :root[data-dfws-app="dfwspotify"][data-dfws-style="nothing"] .kpi-card {
-  background: #121212 !important;
-  border: 1px solid #262626 !important;
+  background: var(--dfws-surface) !important;
+  border: 1px solid var(--dfws-border) !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
-}
-
-:root[data-dfws-app="dfwspotify"][data-dfws-style="nothing"][data-dfws-scheme="light"] .main-header,
-:root[data-dfws-app="dfwspotify"][data-dfws-style="nothing"][data-dfws-scheme="light"] .filter-bar,
-:root[data-dfws-app="dfwspotify"][data-dfws-style="nothing"][data-dfws-scheme="light"] .chart-card,
-:root[data-dfws-app="dfwspotify"][data-dfws-style="nothing"][data-dfws-scheme="light"] .kpi-card {
-  background: #f5f5f5 !important;
-  border-color: #d4d4d4 !important;
 }
 
 /* Flat */
