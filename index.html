@@ -1,9 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html
+    lang="en"
+    data-dfws-app="dfwspotify"
+    data-dfws-default-style="liquid-glass"
+    data-dfws-default-preset="ipa"
+    data-dfws-default-accent="#1DB954"
+>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spotify History Analysis</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>DFWSpotify — Streaming History &amp; Wrapped</title>
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#09120c" id="meta-theme-color">
+    <script>(function(){try{var r=document.documentElement,id=r.getAttribute('data-dfws-app')||'dfwspotify',s=JSON.parse(localStorage.getItem('dfws_theme_v1_'+id)||localStorage.getItem('dfws_theme_v1_shared')||'{}');r.setAttribute('data-dfws-style',s.style||r.getAttribute('data-dfws-default-style')||'liquid-glass');r.setAttribute('data-dfws-preset',s.preset||r.getAttribute('data-dfws-default-preset')||'ipa');if(s.preset==='light')r.setAttribute('data-dfws-scheme','light');}catch(_){}})();</script>
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- Font Awesome -->
@@ -12,7 +23,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     
+    <link rel="stylesheet" href="https://ui.dualsfwshield.be/DFWS-Core/css/dfws-core.css" crossorigin="anonymous">
     <link rel="stylesheet" href="styles.css"/>
+    <link rel="stylesheet" href="dfws-adapter.css"/>
 </head>
 <body>
 
@@ -21,11 +34,13 @@
         <!-- Header / Nav -->
         <header class="main-header">
             <div class="logo-area">
-                <i class="fab fa-spotify fa-2x"></i>
-                <h1>History Wrapped</h1>
+                <img src="icon.svg" alt="DFWSpotify" style="width:32px;height:32px;border-radius:8px;">
+                <h1>DFWSpotify</h1>
             </div>
-            <div class="header-actions">
+            <div class="header-actions" style="display:flex;align-items:center;gap:8px;">
                 <button class="pill-btn-action sec" id="exportImageBtn"><i class="fas fa-download"></i> Save as Image</button>
+                <button type="button" class="pill-btn-action sec" id="btn-dfwspotify-appearance" title="Apparence &amp; Thème DFWS" aria-label="Apparence &amp; Thème DFWS">🎨</button>
+                <button type="button" class="pill-btn-action sec" id="btn-dfwspotify-switcher" title="Suite DFWApps" aria-label="Suite DFWApps">⊞</button>
             </div>
         </header>
 
@@ -165,5 +180,6 @@
     </div>
 
     <script src="script.js"></script>
+    <script type="module" src="dfws-bridge.js"></script>
 </body>
 </html>

@@ -1,0 +1,12 @@
+{
+    "android":  {
+                    "allowMixedContent":  true
+                },
+    "appName":  "DFWSpotify",
+    "server":  {
+                   "androidScheme":  "https"
+               },
+    "webDir":  "www",
+    "appId":  "be.dualsfwshield.dfwspotify",
+    "bundledWebRuntime":  false
+}
