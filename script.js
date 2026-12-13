@@ -444,9 +444,17 @@ window.downloadStory = function (id) {
     // Restore
     if (!originalBg) el.style.backgroundColor = '';
 
+    const filename = `wrapped-story-${Date.now()}.png`;
+    const dataUrl = canvas.toDataURL('image/png');
+    const nativeSaver = window.Capacitor?.isNativePlatform?.() && window.Capacitor?.Plugins?.DFWSLauncher?.saveFile;
+    if (typeof nativeSaver === 'function') {
+      nativeSaver({ filename, mimeType: 'image/png', data: dataUrl, encoding: 'base64' })
+        .catch((err) => console.warn('Native saveFile failed:', err));
+      return;
+    }
     const link = document.createElement('a');
-    link.download = `wrapped-story-${Date.now()}.png`;
-    link.href = canvas.toDataURL('image/png');
+    link.download = filename;
+    link.href = dataUrl;
     link.click();
   });
 };
@@ -470,6 +478,13 @@ function renderHist() {
 function handleHistoryScroll(e) { if (e.target.scrollTop + e.target.clientHeight >= e.target.scrollHeight - 50) renderHist(); }
 function exportToImage() {
   html2canvas(document.body).then(c => {
-    const a = document.createElement('a'); a.download = 'stats.png'; a.href = c.toDataURL(); a.click();
+    const dataUrl = c.toDataURL('image/png');
+    const nativeSaver = window.Capacitor?.isNativePlatform?.() && window.Capacitor?.Plugins?.DFWSLauncher?.saveFile;
+    if (typeof nativeSaver === 'function') {
+      nativeSaver({ filename: 'stats.png', mimeType: 'image/png', data: dataUrl, encoding: 'base64' })
+        .catch((err) => console.warn('Native saveFile failed:', err));
+      return;
+    }
+    const a = document.createElement('a'); a.download = 'stats.png'; a.href = dataUrl; a.click();
   });
 }
