@@ -11,7 +11,22 @@ const COLORS = {
   textSecondary: '#B3B3B3',
 };
 
-document.addEventListener('DOMContentLoaded', initializeEventListeners);
+const SPOTIFY_WIDGET_KEY = 'dfwspotify_widget_v1';
+
+function pushSpotifyWidgetPayload(payload) {
+  try {
+    localStorage.setItem(SPOTIFY_WIDGET_KEY, JSON.stringify(payload));
+    window.Capacitor?.Plugins?.DFWWidget?.updateWidget?.(payload)?.catch?.(() => {});
+  } catch (_) {}
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SPOTIFY_WIDGET_KEY) || 'null');
+    if (saved) window.Capacitor?.Plugins?.DFWWidget?.updateWidget?.(saved)?.catch?.(() => {});
+  } catch (_) {}
+  initializeEventListeners();
+});
 
 function initializeEventListeners() {
   document.getElementById('fileInput')?.addEventListener('change', handleFileUpload);
@@ -94,13 +109,30 @@ function updateDashboard(data) {
 
 function updateKPIs(data) {
   const ms = data.reduce((a, b) => a + b.msPlayed, 0);
-  document.getElementById('totalHours').innerText = (ms / 36e5).toFixed(1);
+  const hoursNum = (ms / 36e5).toFixed(1);
+  document.getElementById('totalHours').innerText = hoursNum;
   document.getElementById('totalPlays').innerText = data.length.toLocaleString();
 
   // Top Artist
   const counts = {}; data.forEach(d => counts[d.artist] = (counts[d.artist] || 0) + d.msPlayed);
   const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
   document.getElementById('topArtist').innerHTML = top ? renderLink(top[0]) : '-';
+
+  const trackCounts = {};
+  data.forEach(d => {
+    const k = `${d.track} — ${d.artist}`;
+    trackCounts[k] = (trackCounts[k] || 0) + 1;
+  });
+  const topTrackEntry = Object.entries(trackCounts).sort((a, b) => b[1] - a[1])[0];
+  const n = data.length;
+  const compactStreams = n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : (n >= 1e3 ? `${(n / 1e3).toFixed(1)}K` : String(n));
+  pushSpotifyWidgetPayload({
+    totalHours: `${Math.round(Number(hoursNum))}h`,
+    totalStreams: n.toLocaleString(),
+    totalStreamsShort: compactStreams,
+    topArtist: top ? top[0] : 'Aucun artiste',
+    topTrack: topTrackEntry ? topTrackEntry[0] : 'Aucune piste'
+  });
 }
 
 function updateLists(data) {
