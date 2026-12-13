@@ -118,6 +118,23 @@ jobs:
           OUT_APK="dist-android/DFWSpotify-v1.0.${{ github.run_number }}.apk"
           "$APKSIGNER" sign --ks release.keystore --ks-pass "pass:$KS_PASS" --ks-key-alias "$KS_ALIAS" --key-pass "pass:$KEY_PASS" --out "$OUT_APK" dist-android/aligned.apk
           "$APKSIGNER" verify "$OUT_APK"
+          CERT_SHA256=$("$APKSIGNER" verify --print-certs "$OUT_APK" | grep -m1 "SHA-256 digest" | awk '{print $NF}')
+          APK_SHA256=$(sha256sum "$OUT_APK" | awk '{print $1}')
+          VCODE=$((100 + ${{ github.run_number }}))
+          node -e "
+            const fs = require('fs');
+            fs.writeFileSync('dist-android/release-meta.json', JSON.stringify({
+              appId: 'dfwspotify',
+              packageId: 'be.dualsfwshield.dfwspotify',
+              versionCode: $VCODE,
+              versionName: '1.0.${{ github.run_number }}',
+              apkName: 'DFWSpotify-v1.0.${{ github.run_number }}.apk',
+              apkSha256: '$APK_SHA256',
+              certSha256: '$CERT_SHA256',
+              ephemeralSignature: $EPHEMERAL,
+              builtAt: new Date().toISOString()
+            }, null, 2));
+          "
           rm -f dist-android/aligned.apk release.keystore
           ls -lh dist-android/
 
@@ -125,7 +142,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: DFWSpotify-android-apk
-          path: dist-android/*.apk
+          path: dist-android/*
 
       - name: Publish GitHub Release (Latest APK)
         uses: softprops/action-gh-release@v2
